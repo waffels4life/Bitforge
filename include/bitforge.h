@@ -9,9 +9,30 @@
 typedef uint32_t bf_flags32_t;
 typedef uint64_t bf_flags64_t;
 
+/**
+ * @brief Sets the specified bits using a mask.
+ *
+ * @param flags The original bit flags.
+ * @param mask  The bit mask specifying which bits to set.
+ *
+ * @return A new value with the specified bits set.
+ */
 bf_flags32_t bf_set32(bf_flags32_t flags, bf_flags32_t mask);
+
+/**
+ * @brief Clears the specified bits using a mask.
+ *
+ * @param flags The original bit flags.
+ * @param mask  The bit mask specifying which bits to clear.
+ *
+ * @return A new value with the specified bits cleared.
+ */
 bf_flags32_t bf_clear32(bf_flags32_t flags, bf_flags32_t mask);
+
+
 bf_flags32_t bf_toggle32(bf_flags32_t flags, bf_flags32_t mask);
+
+
 bool bf_has_any32(bf_flags32_t flags, bf_flags32_t mask);
 bool bf_has_all32(bf_flags32_t flags, bf_flags32_t mask);
 bf_flags32_t bf_set_bit32(bf_flags32_t flags, unsigned int position);
