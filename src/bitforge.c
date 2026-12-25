@@ -62,6 +62,22 @@ unsigned int bf_count_clear32(const bf_flags32_t flags) {
     return total_bits - on;
 }
 
+bf_flags32_t bf_rotate_left32(const bf_flags32_t flags, unsigned int count) {
+    count %= BF_BITS_32;
+    if (count == 0) {
+        return flags;
+    }
+    return (flags << count) | (flags >> (BF_BITS_32 - count));
+}
+
+bf_flags32_t bf_rotate_right32(const bf_flags32_t flags, unsigned int count) {
+    count %= BF_BITS_32;
+    if (count == 0) {
+        return flags;
+    }
+    return (flags >> count) | (flags << (BF_BITS_32 - count));
+}
+
 // ///////
 // 64 bit
 // ///////
@@ -122,4 +138,20 @@ unsigned int bf_count_clear64(const bf_flags64_t flags) {
     const unsigned int total_bits = BF_BITS_64;
     const unsigned int on = bf_count_set64(flags);
     return total_bits - on;
+}
+
+bf_flags64_t bf_rotate_left64(const bf_flags64_t flags, unsigned int count) {
+    count %= BF_BITS_64;
+    if (count == 0) {
+        return flags;
+    }
+    return (flags << count) | (flags >> (BF_BITS_64 - count));
+}
+
+bf_flags64_t bf_rotate_right64(const bf_flags64_t flags, unsigned int count) {
+    count %= BF_BITS_64;
+    if (count == 0) {
+        return flags;
+    }
+    return (flags >> count) | (flags << (BF_BITS_64 - count));
 }
