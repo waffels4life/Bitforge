@@ -109,6 +109,5 @@ cmake --build build
 BitForge is currently under development.
 
 Planned features include:
-- Bit rotation operations.
 - Expanded 64-bit test coverage.
 - Additional bit manipulation utilities.
