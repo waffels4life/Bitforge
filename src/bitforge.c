@@ -1,8 +1,8 @@
 #include "bitforge.h"
 
-// ///////
-// 32 bit
-// ///////
+// ========================
+// 32-BIT
+// ========================
 
 bf_flags32_t bf_set32(const bf_flags32_t flags, const bf_flags32_t mask) {
     return flags | mask;
@@ -78,9 +78,9 @@ bf_flags32_t bf_rotate_right32(const bf_flags32_t flags, unsigned int count) {
     return (flags >> count) | (flags << (BF_BITS_32 - count));
 }
 
-// ///////
-// 64 bit
-// ///////
+// ========================
+// 64-BIT
+// ========================
 
 bf_flags64_t bf_set64(const bf_flags64_t flags, const bf_flags64_t mask) {
     return flags | mask;
