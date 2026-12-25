@@ -22,10 +22,18 @@ The project focuses on providing a clean, reusable API for working with flags, b
 - Check whether a specific bit is set.
 - Validate bit positions to prevent invalid shift operations.
 
-### Population Count
-- Count the number of set bits (1s) in a 32-bit integer.
-- Count the number of set bits (1s) in a 64-bit integer.
-- Uses Brian Kernighan's bit counting algorithm.
+### Bit Counting
+- Count the number of set bits (1s).
+- Count the number of clear bits (0s).
+- Uses Brian Kernighan's bit counting algorithm for counting set bits.
+
+### Bit Rotation
+- Rotate bits to the left.
+- Rotate bits to the right.
+- Supports arbitrary rotation counts.
+- Automatically normalizes rotation counts using modulo arithmetic.
+
+All features are available for both 32-bit and 64-bit integers.
 
 ## Supported Types
 
@@ -60,11 +68,11 @@ Include the library header:
 
 ```c
 bf_flags32_t flags = 0;
-bf_flags32_t mask = 0b0101;
+bf_flags32_t mask = 0x05;
 
 flags = bf_set32(flags, mask);
-flags = bf_clear32(flags, 0b0001);
-flags = bf_toggle32(flags, 0b0010);
+flags = bf_clear32(flags, 0x01);
+flags = bf_toggle32(flags, 0x02);
 ```
 
 ### Bit Position Operations
@@ -78,36 +86,78 @@ flags = bf_toggle_bit32(flags, 1);
 bool is_set = bf_is_bit_set32(flags, 3);
 ```
 
-Bit positions are zero-based. Valid positions are `0–31` for 32-bit operations and `0–63` for 64-bit operations.
+Bit positions are zero-based.
 
-### Population Count
+- Valid positions for 32-bit operations: `0–31`.
+- Valid positions for 64-bit operations: `0–63`.
+
+Invalid positions are handled safely: modification operations return the original value, while bit-checking operations return `false`.
+
+### Bit Counting
+
+Count the number of set and clear bits:
 
 ```c
-bf_flags32_t flags = 0b10110100;
+bf_flags32_t flags = 0xB4;
 
-unsigned int count = bf_count_set32(flags);
-// Result: 4
+unsigned int set_count = bf_count_set32(flags);
+unsigned int clear_count = bf_count_clear32(flags);
+
+// set_count   = 4
+// clear_count = 28
 ```
+
+### Bit Rotation
+
+Rotate bits to the left or right:
+
+```c
+bf_flags32_t flags = 0x0F;
+
+flags = bf_rotate_left32(flags, 2);
+// Result: 0x3C
+
+flags = bf_rotate_right32(flags, 2);
+// Result: 0x0F
+```
+
+Rotation counts are normalized to the integer width.
+
+For example, rotating a 32-bit integer by 33 positions is equivalent to rotating it by 1 position.
 
 ## Building
 
 BitForge uses CMake and requires a C17-compatible compiler.
 
+Configure the project:
+
 ```bash
 cmake -S . -B build
+```
+
+Build the project:
+
+```bash
 cmake --build build
 ```
 
 ## Running Tests
 
+After building, run the test executable:
+
 ```bash
 ./build/test_bitforge
 ```
 
-## Development Status
+The test suite covers both 32-bit and 64-bit operations, including basic operations, bit positions, bit counting, and bit rotation.
 
-BitForge is currently under development.
+## Roadmap
 
-Planned features include:
-- Expanded 64-bit test coverage.
-- Additional bit manipulation utilities.
+- Expand edge-case test coverage.
+- Improve API documentation.
+- Perform a comprehensive API and implementation review.
+- Prepare the first stable release.
+
+---
+
+**BitForge — Small operations. Precise control.**
