@@ -56,6 +56,12 @@ unsigned int bf_count_set32(bf_flags32_t flags) {
     return on;
 }
 
+unsigned int bf_count_clear32(const bf_flags32_t flags) {
+    const unsigned int total_bits = 32;
+    const unsigned int on = bf_count_set32(flags);
+    return total_bits - on;
+}
+
 // ///////
 // 64 bit
 // ///////
@@ -110,4 +116,10 @@ unsigned int bf_count_set64(bf_flags64_t flags) {
         on++;
     }
     return on;
+}
+
+unsigned int bf_count_clear64(const bf_flags64_t flags) {
+    const unsigned int total_bits = 64;
+    const unsigned int on = bf_count_set64(flags);
+    return total_bits - on;
 }
