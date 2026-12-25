@@ -3,6 +3,8 @@
 
 #include <stdint.h>
 #include <stdbool.h>
+#define BF_BITS_32 32u
+#define BF_BITS_64 64u
 
 typedef uint32_t bf_flags32_t;
 typedef uint64_t bf_flags64_t;
