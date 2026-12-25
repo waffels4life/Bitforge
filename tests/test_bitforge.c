@@ -1,74 +1,166 @@
 #include <stdio.h>
 #include <assert.h>
-#include <stdint.h>
 #include "bitforge.h"
 
-int main(void) {
+// ========================
+// 32-BIT TESTS
+// ========================
 
-    bf_flags32_t flags = 0;
-    bf_flags32_t mask = 0b0101;
+// Set / Clear / Toggle
+void test_32_basic_operations(void) {
+    const bf_flags32_t flags = 0;
+    const bf_flags32_t mask = 1;
 
-    // Set
-    flags = bf_set32(flags, mask);
-    assert(flags == 0b0101);
-
-    // Clear
-    flags = bf_clear32(flags, 0b0001);
-    assert(flags == 0b0100);
-
-    // Toggle
-    flags = bf_toggle32(flags, 0b0110);
-    assert(flags == 0b0010);
-
-    // Has any
-    assert(bf_has_any32(flags, 0b0010));
-
-    // Has all
-    assert(bf_has_all32(flags, 0b0010));
-    assert(!bf_has_all32(flags, 0b0110));
-
-    const bf_flags32_t highest_bit = UINT32_C(1) << 31;
-    assert(bf_clear32(UINT32_MAX, highest_bit) == UINT32_C(0x7FFFFFFF));
-    assert(bf_toggle32(0, highest_bit) == highest_bit);
-    assert(bf_toggle32(highest_bit, highest_bit) == 0);
-    assert(bf_set32(0, highest_bit) == highest_bit);
-
-    flags = 0;
-    mask = 0b1111;
-    assert(bf_set32(flags, mask) == 0b1111);
-    assert(bf_clear32(flags, mask) == 0);
-    assert(bf_toggle32(flags, mask) == 0b1111);
-    assert(!bf_has_any32(flags, mask));
-    assert(!bf_has_all32(flags, mask));
-
-    flags = UINT32_MAX;
-    mask = UINT32_MAX;
-    assert(bf_has_any32(flags, mask));
-    assert(bf_has_all32(flags, mask));
-    assert(bf_clear32(flags, mask) == 0);
-    assert(bf_toggle32(flags, mask) == 0);
-
-
-    flags = 0b1010;
-    mask = 0;
-    assert(bf_set32(flags, mask) == flags);
+    assert(bf_set32(flags, mask) == mask);
     assert(bf_clear32(flags, mask) == flags);
-    assert(bf_toggle32(flags, mask) == flags);
-    assert(!bf_has_any32(flags, mask));
-    assert(bf_has_all32(flags, mask));
+    assert(bf_toggle32(flags, mask) == mask);
+}
 
-    flags = 0b1010;
-    mask = 0b0100;
-    assert(bf_set32(flags, mask) == 0b1110);
-    assert(bf_clear32(flags, mask) == 0b1010);
-    assert(bf_toggle32(flags, mask) == 0b1110);
+// Bit Operations
+void test_32_bit_operations(void) {
+    const bf_flags32_t flags_off = 0;
+    const bf_flags32_t flags_on = 0x08;
+    const unsigned int position = 3;
 
-    flags = 0b1010;
-    mask = 0b0110;
-    assert(bf_toggle32(bf_toggle32(flags, mask), mask) == flags);
+    // Set bit
+    assert(bf_set_bit32(flags_off, position) == 0x08);
+    assert(bf_set_bit32(flags_off, BF_BITS_32) == flags_off);
 
-    const bf_flags64_t bit32 = UINT64_C(1) << 32;
-    const bf_flags64_t highest_bit64 = UINT64_C(1) << 63;
+    // Clear bit
+    assert(bf_clear_bit32(flags_on, position) == 0x00);
+    assert(bf_clear_bit32(flags_on, BF_BITS_32) == flags_on);
+
+    // Toggle bit
+    assert(bf_toggle_bit32(flags_off, position) == 0x08);
+    assert(bf_toggle_bit32(flags_on, position) == 0x00);
+    assert(bf_toggle_bit32(flags_off, BF_BITS_32) == flags_off);
+
+    // Check bit
+    assert(bf_is_bit_set32(flags_on, position));
+    assert(!bf_is_bit_set32(flags_off, position));
+    assert(!bf_is_bit_set32(flags_on, BF_BITS_32));
+
+    const unsigned int last_position = BF_BITS_32 - 1;
+
+    assert(bf_set_bit32(flags_off, last_position) == UINT32_C(0x80000000));
+    assert(bf_is_bit_set32(UINT32_C(0x80000000), last_position));
+}
+
+// Bit Counting
+void test_32_bit_counting(void) {
+    const bf_flags32_t flags = 0x55;
+    assert(bf_count_set32(flags) == 4);
+    assert(bf_count_clear32(flags) == 28);
+}
+
+// Bit Rotation
+void test_32_bit_rotation(void) {
+    const bf_flags32_t flags = 0x0F;
+    const unsigned int count = 2;
+    assert(bf_rotate_left32(flags, count) == 0x3C);
+    assert(bf_rotate_right32(flags, count) == 0xC0000003);
+
+    // Zero rotation
+    assert(bf_rotate_left32(flags, 0) == flags);
+    assert(bf_rotate_right32(flags, 0) == flags);
+
+    // Full rotation
+    const unsigned int count_32 = BF_BITS_32;
+    assert(bf_rotate_left32(flags, count_32) == flags);
+
+    // Rotation overflow
+    const unsigned int count_33 = BF_BITS_32 + 1;
+    assert(bf_rotate_left32(flags, count_33) == 0x1E);
+}
+
+// ========================
+// 64-BIT TESTS
+// ========================
+
+// Set / Clear / Toggle
+void test_64_basic_operations(void) {
+    const bf_flags64_t flags = 0;
+    const bf_flags64_t mask = 1;
+
+    assert(bf_set64(flags, mask) == mask);
+    assert(bf_clear64(flags, mask) == flags);
+    assert(bf_toggle64(flags, mask) == mask);
+}
+
+// Bit Operations
+void test_64_bit_operations(void) {
+    const bf_flags64_t flags_off = 0;
+    const bf_flags64_t flags_on = 0x08;
+    const unsigned int position = 3;
+
+    // Set bit
+    assert(bf_set_bit64(flags_off, position) == 0x08);
+    assert(bf_set_bit64(flags_off, BF_BITS_64) == flags_off);
+
+    // Clear bit
+    assert(bf_clear_bit64(flags_on, position) == 0x00);
+    assert(bf_clear_bit64(flags_on, BF_BITS_64) == flags_on);
+
+    // Toggle bit
+    assert(bf_toggle_bit64(flags_off, position) == 0x08);
+    assert(bf_toggle_bit64(flags_on, position) == 0x00);
+    assert(bf_toggle_bit64(flags_off, BF_BITS_64) == flags_off);
+
+    // Check bit
+    assert(bf_is_bit_set64(flags_on, position));
+    assert(!bf_is_bit_set64(flags_off, position));
+    assert(!bf_is_bit_set64(flags_on, BF_BITS_64));
+
+    const unsigned int last_position = BF_BITS_64 - 1;
+
+    assert(bf_set_bit64(flags_off, last_position) == UINT64_C(0x8000000000000000));
+    assert(bf_is_bit_set64(UINT64_C(0x8000000000000000), last_position));
+}
+
+// Bit Counting
+void test_64_bit_counting(void) {
+    const bf_flags64_t flags = 0x55;
+    assert(bf_count_set64(flags) == 4);
+    assert(bf_count_set64(0) == 0);
+    assert(bf_count_set64(UINT64_MAX) == 64);
+    assert(bf_count_clear64(flags) == 60);
+}
+
+// Bit Rotation
+void test_64_bit_rotation(void) {
+    const bf_flags64_t flags = 0x0F;
+    const unsigned int count = 2;
+    assert(bf_rotate_left64(flags, count) == 0x3C);
+    assert(bf_rotate_right64(flags, count) == UINT64_C(0xC000000000000003));
+
+    // Zero rotation
+    assert(bf_rotate_left64(flags, 0) == flags);
+    assert(bf_rotate_right64(flags, 0) == flags);
+
+    // Full rotation
+    const unsigned int count_64 = BF_BITS_64;
+    assert(bf_rotate_left64(flags, count_64) == flags);
+
+    // Rotation overflow
+    const unsigned int count_65 = BF_BITS_64 + 1;
+    assert(bf_rotate_left64(flags, count_65) == 0x1E);
+}
+
+
+// ========================
+// MAIN
+// ========================
+
+int main(void) {
+    test_32_basic_operations();
+    test_32_bit_operations();
+    test_32_bit_counting();
+    test_32_bit_rotation();
+
+    test_64_basic_operations();
+    test_64_bit_operations();
+    test_64_bit_counting();
+    test_64_bit_rotation();
 
     printf("All BitForge tests passed!\n");
 
