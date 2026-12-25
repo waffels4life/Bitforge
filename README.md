@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img alt="BitForge" src="assets/logo-light.svg" width="260">
+  </picture>
+</p>
+
 # BitForge
 
 **A Lightweight Bit Manipulation Library in C**
