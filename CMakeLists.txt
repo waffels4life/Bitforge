@@ -25,5 +25,5 @@ add_executable(test_bitforge tests/test_bitforge.c
 target_link_libraries(test_bitforge PRIVATE bitforge)
 
 # C++ compatibility test
-add_executable(test_cpp tests/test_cpp_compatibility.cpp)
+add_executable(test_cpp tests/test_bitforge.cpp)
 target_link_libraries(test_cpp PRIVATE bitforge)
