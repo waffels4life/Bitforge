@@ -3,10 +3,25 @@
 
 #include <stdint.h>
 #include <stdbool.h>
+
+/**
+ * @brief Number of bits in a 32-bit flag value.
+ */
 #define BF_BITS_32 32u
+
+/**
+ * @brief Number of bits in a 64-bit flag value.
+ */
 #define BF_BITS_64 64u
 
+/**
+ * @brief 32-bit unsigned bit flags type.
+ */
 typedef uint32_t bf_flags32_t;
+
+/**
+ * @brief 64-bit unsigned bit flags type.
+ */
 typedef uint64_t bf_flags64_t;
 
 /**
