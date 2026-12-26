@@ -20,9 +20,10 @@ target_include_directories(bitforge
 )
 
 # C tests
-add_executable(test_bitforge tests/test_bitforge.c)
+add_executable(test_bitforge tests/test_bitforge.c
+        tests/test_bitforge.cpp)
 target_link_libraries(test_bitforge PRIVATE bitforge)
 
 # C++ compatibility test
-add_executable(test_cpp tests/test_cpp_compatibility.cpp)
+add_executable(test_cpp tests/test_bitforge.cpp)
 target_link_libraries(test_cpp PRIVATE bitforge)
