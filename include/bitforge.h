@@ -28,6 +28,12 @@ typedef uint64_t bf_flags64_t;
 extern "C" {
 #endif
 
+// ========================
+// 32-BIT
+// ========================
+
+// Basic bitwise operations
+
 /**
  * @brief Sets the specified bits using a mask.
  *
@@ -79,6 +85,8 @@ bool bf_has_any32(bf_flags32_t flags, bf_flags32_t mask);
  */
 bool bf_has_all32(bf_flags32_t flags, bf_flags32_t mask);
 
+// Bit position operations
+
 /**
  * @brief Sets the bit at the specified position.
  *
@@ -123,6 +131,8 @@ bf_flags32_t bf_toggle_bit32(bf_flags32_t flags, unsigned int position);
  */
 bool bf_is_bit_set32(bf_flags32_t flags, unsigned int position);
 
+// Bit counting
+
 /**
  * @brief Counts the number of set bits (1s) in a 32-bit value.
  *
@@ -140,6 +150,8 @@ unsigned int bf_count_set32(bf_flags32_t flags);
  * @return The number of bits set to 0 (0 to 32).
  */
 unsigned int bf_count_clear32(bf_flags32_t flags);
+
+// Bit rotation
 
 /**
  * @brief Rotates the bits of a 32-bit value to the left.
@@ -163,6 +175,11 @@ bf_flags32_t bf_rotate_left32(bf_flags32_t flags, unsigned int count);
  */
 bf_flags32_t bf_rotate_right32(bf_flags32_t flags, unsigned int count);
 
+// ========================
+// 64-BIT
+// ========================
+
+// Basic bitwise operations
 
 /**
  * @brief Sets the specified bits using a mask.
@@ -215,6 +232,7 @@ bool bf_has_any64(bf_flags64_t flags, bf_flags64_t mask);
  */
 bool bf_has_all64(bf_flags64_t flags, bf_flags64_t mask);
 
+// Bit position operations
 
 /**
  * @brief Sets the bit at the specified position.
@@ -260,6 +278,7 @@ bf_flags64_t bf_toggle_bit64(bf_flags64_t flags, unsigned int position);
  */
 bool bf_is_bit_set64(bf_flags64_t flags, unsigned int position);
 
+// Bit counting
 
 /**
  * @brief Counts the number of set bits (1s) in a 64-bit value.
@@ -278,6 +297,8 @@ unsigned int bf_count_set64(bf_flags64_t flags);
  * @return The number of bits set to 0 (0 to 64).
  */
 unsigned int bf_count_clear64(bf_flags64_t flags);
+
+// Bit rotation
 
 /**
  * @brief Rotates the bits of a 64-bit value to the left.
