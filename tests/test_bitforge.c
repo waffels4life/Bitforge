@@ -22,6 +22,18 @@ void test_32_basic_operations(void) {
     assert(bf_set32(flags, mask) == mask);
     assert(bf_clear32(flags, mask) == flags);
     assert(bf_toggle32(flags, mask) == mask);
+
+    // Has Any
+    assert(bf_has_any32(0b1100, 0b0100));
+    assert(bf_has_any32(0b1100, 0b1000));
+    assert(!bf_has_any32(0b1100, 0b0011));
+    assert(!bf_has_any32(0, 0b1111));
+
+    // Has All
+    assert(bf_has_all32(0b1100, 0b1100));
+    assert(bf_has_all32(0b1110, 0b1100));
+    assert(!bf_has_all32(0b1000, 0b1100));
+    assert(bf_has_all32(0b1100, 0));
 }
 
 // Bit Operations
@@ -93,6 +105,18 @@ void test_64_basic_operations(void) {
     assert(bf_set64(flags, mask) == mask);
     assert(bf_clear64(flags, mask) == flags);
     assert(bf_toggle64(flags, mask) == mask);
+
+    // Has Any
+    assert(bf_has_any64(UINT64_C(0xC), UINT64_C(0x4)));
+    assert(bf_has_any64(UINT64_C(0xC), UINT64_C(0x8)));
+    assert(!bf_has_any64(UINT64_C(0xC), UINT64_C(0x3)));
+    assert(!bf_has_any64(0, UINT64_C(0xF)));
+
+    // Has All
+    assert(bf_has_all64(UINT64_C(0xC), UINT64_C(0xC)));
+    assert(bf_has_all64(UINT64_C(0xE), UINT64_C(0xC)));
+    assert(!bf_has_all64(UINT64_C(0x8), UINT64_C(0xC)));
+    assert(bf_has_all64(UINT64_C(0xC), 0));
 }
 
 // Bit Operations
