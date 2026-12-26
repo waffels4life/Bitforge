@@ -24,6 +24,10 @@ typedef uint32_t bf_flags32_t;
  */
 typedef uint64_t bf_flags64_t;
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @brief Sets the specified bits using a mask.
  *
@@ -294,5 +298,9 @@ bf_flags64_t bf_rotate_left64(bf_flags64_t flags, unsigned int count);
  *         The rotation count is normalized modulo 64.
  */
 bf_flags64_t bf_rotate_right64(bf_flags64_t flags, unsigned int count);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // BITFORGE_BITFORGE_H
