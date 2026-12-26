@@ -42,6 +42,12 @@ The project focuses on providing a clean, reusable API for working with flags, b
 
 All features are available for both 32-bit and 64-bit integers.
 
+## Quality
+
+- All library operations are tested.
+- The C++ interface is tested with a dedicated test program.
+- The code is commented and written to be clear and readable.
+
 ## Supported Types
 
 | Type | Underlying Type | Width |
@@ -53,13 +59,18 @@ All features are available for both 32-bit and 64-bit integers.
 
 ```text
 BitForge/
+├── assets/
+│   ├── logo-dark.svg
+│   └── logo-light.svg
 ├── include/
 │   └── bitforge.h
 ├── src/
 │   └── bitforge.c
 ├── tests/
-│   └── test_bitforge.c
+│   ├── test_bitforge.c
+│   └── test_cpp_compatibility.cpp
 ├── CMakeLists.txt
+├── LICENSE
 └── README.md
 ```
 
@@ -70,6 +81,8 @@ Include the library header:
 ```c
 #include "bitforge.h"
 ```
+
+The same header is used from both C and C++.
 
 ### Basic Operations
 
@@ -134,7 +147,7 @@ For example, rotating a 32-bit integer by 33 positions is equivalent to rotating
 
 ## Building
 
-BitForge uses CMake and requires a C17-compatible compiler.
+BitForge uses CMake (3.20 or newer). The library requires a C17 compiler, and the C++ compatibility test requires a C++17 compiler.
 
 Configure the project:
 
@@ -150,18 +163,18 @@ cmake --build build
 
 ## Running Tests
 
-After building, run the test executable:
+After building, run both test executables:
 
 ```bash
 ./build/test_bitforge
+./build/test_cpp
 ```
 
-The test suite covers both 32-bit and 64-bit operations, including basic operations, bit positions, bit counting, and bit rotation.
+`test_bitforge` covers both 32-bit and 64-bit operations, including basic operations, bit positions, bit counting, and bit rotation. `test_cpp` checks that the library can be used from C++.
 
 ## Roadmap
 
-- Expand edge-case test coverage.
-- Improve API documentation.
+- Expand C++ test coverage.
 - Perform a comprehensive API and implementation review.
 - Prepare the first stable release.
 
