@@ -70,6 +70,7 @@ bool bf_has_any32(bf_flags32_t flags, bf_flags32_t mask);
 
 /**
  * @brief Checks whether all bits selected by the mask are set.
+ * @note Returns true when mask is zero.
  *
  * @param flags The bit flags to examine.
  * @param mask  The bit mask specifying which bits to check.
@@ -205,6 +206,7 @@ bool bf_has_any64(bf_flags64_t flags, bf_flags64_t mask);
 
 /**
  * @brief Checks whether all bits selected by the mask are set.
+ * @note Returns true when mask is zero.
  *
  * @param flags The bit flags to examine.
  * @param mask  The bit mask specifying which bits to check.
